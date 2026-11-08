@@ -1,7 +1,7 @@
 # ktc-bcv
 
 A local Kotlin Toolchain **0.13.0** plugin for reviewing changes to a library's public JVM and KLib API.
-Uses the published [binary-compatibility-validator](https://github.com/Kotlin/binary-compatibility-validator/tree/0.18.1)
+Uses the published [binary-compatibility-validator](https://github.com/Kotlin/binary-compatibility-validator/tree/0.18.2)
 API, without invoking Gradle.
 
 ```sh
@@ -20,7 +20,7 @@ semantic classifier of source or binary compatibility.
 From your consumer project, use the [ktc-plugins installer](https://github.com/Heapy/ktc-plugins):
 
 ```sh
-./ktc-plugins add Heapy/ktc-bcv --tag v0.3.1 --enable-in library
+./ktc-plugins add Heapy/ktc-bcv --tag v0.3.2 --enable-in library
 ```
 
 Replace `library` with your consumer module path. The root [`ktc-plugin.yaml`](ktc-plugin.yaml)
@@ -119,7 +119,7 @@ compiler version per module. Different modules may use different versions in the
 ABI reading runs in a separate JVM application with `kotlin-compiler-embeddable` and
 `kotlin-metadata-jvm` matching that module's compiler. The reader checks the loaded compiler
 version before running. These dependencies never enter the consumer library's dependencies;
-users do not add or configure them. BCV **0.18.1**, ASM/ASM-tree **9.10.1** and diff-utils **4.12**
+users do not add or configure them. BCV **0.18.2**, ASM/ASM-tree **9.11.1** and diff-utils **4.18**
 are adapter-owned pins. `jvm.release: 17` targets the plugin/reader's own bytecode, independently
 of the consumer's JVM target. Verification currently runs on JDK 25.
 
@@ -209,7 +209,7 @@ unified diagnostics, baseline preservation, line endings, and KLib updates prese
 platforms. CI runs the integration on Linux. Keep engine pins reviewed together and re-run
 integration tests after compiler/Toolchain upgrades.
 
-Upstream references: [BCV API source](https://github.com/Kotlin/binary-compatibility-validator/blob/0.18.1/src/main/kotlin/api/KotlinSignaturesLoading.kt),
+Upstream references: [BCV API source](https://github.com/Kotlin/binary-compatibility-validator/blob/0.18.2/src/main/kotlin/api/KotlinSignaturesLoading.kt),
 [Toolchain plugin API](https://github.com/JetBrains/kotlin-toolchain/tree/v0.13.0/build-sources/binary-compatibility-validator).
 
 Licensed under [Apache-2.0](LICENSE).

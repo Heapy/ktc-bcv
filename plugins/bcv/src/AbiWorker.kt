@@ -68,11 +68,11 @@ private fun buildAndSnapshotReader(
     writeIfChanged(worker.resolve("module.yaml"), """
         product: jvm/app
         dependencies:
-          - org.jetbrains.kotlinx:binary-compatibility-validator:0.18.1
+          - org.jetbrains.kotlinx:binary-compatibility-validator:0.18.2
           - org.jetbrains.kotlin:kotlin-compiler-embeddable:$kotlinVersion
           - org.jetbrains.kotlin:kotlin-metadata-jvm:$kotlinVersion
-          - org.ow2.asm:asm:9.10.1
-          - org.ow2.asm:asm-tree:9.10.1
+          - org.ow2.asm:asm:9.11.1
+          - org.ow2.asm:asm-tree:9.11.1
         settings:
           kotlin:
             version: $kotlinVersion
