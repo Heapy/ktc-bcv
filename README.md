@@ -1,6 +1,6 @@
 # ktc-bcv
 
-A local Kotlin Toolchain **0.13.0** plugin for reviewing changes to a library's public JVM and KLib API.
+A local Kotlin Toolchain **0.14.1** plugin for reviewing changes to a library's public JVM and KLib API.
 Uses the published [binary-compatibility-validator](https://github.com/Kotlin/binary-compatibility-validator/tree/0.18.2)
 API, without invoking Gradle.
 
@@ -113,7 +113,7 @@ explicitly reported as skipped, including a Native-only module on another operat
 ## Automatic Kotlin readers and implementation boundaries
 
 The plugin obtains the effective Kotlin compiler version from KTC's
-`${module.settings.kotlin.version}` reference after template resolution. KTC 0.13 permits one
+`${module.settings.kotlin.version}` reference after template resolution. KTC 0.14.1 permits one
 compiler version per module. Different modules may use different versions in the same build.
 
 ABI reading runs in a separate JVM application with `kotlin-compiler-embeddable` and
@@ -123,7 +123,7 @@ users do not add or configure them. BCV **0.18.2**, ASM/ASM-tree **9.11.1** and 
 are adapter-owned pins. `jvm.release: 17` targets the plugin/reader's own bytecode, independently
 of the consumer's JVM target. Verification currently runs on JDK 25.
 
-KTC 0.13 does not expose platforms or KLib artifacts through the source-plugin API. The adapter
+KTC 0.14.1 does not expose platforms or KLib artifacts through the source-plugin API. The adapter
 uses `show settings` to discover the resolved fragment platform sets and invokes main compilation
 tasks in isolated directories. It does not parse source templates itself, recursively run checks,
 or link Native device tests. JVM compilation is invoked only when JVM is actually selected;
@@ -138,11 +138,11 @@ Reader builds are serialized per Kotlin version and copied to content-addressed 
 processes then run without the lock, so modules can analyze their own artifacts in parallel.
 `KTC_BCV_TARGETS` and `KTC_BCV_COMPILATION_DIR` are read by each task; blank values are treated as
 unset and the effective overrides are printed in the task log.
-Task names, artifact paths and the `show settings` format are pinned to KTC **0.13.0**; revalidate
+Task names, artifact paths and the `show settings` format are pinned to KTC **0.14.1**; revalidate
 these when upgrading. Unrecognized settings output fails rather than disabling validation.
 
 Supported platforms: JVM, JS, Wasm-JS, Wasm-WASI, Android Native, macOS, iOS, tvOS,
-watchOS (except `watchosX64`), Linux and MinGW as provided by KTC 0.13. Pure Native and web modules are supported. Android variants,
+watchOS (except `watchosX64`), Linux and MinGW as provided by KTC 0.14.1. Pure Native and web modules are supported. Android variants,
 Swift, TypeScript and behavioral API checks are outside the adapter's scope. Tested consumer
 Kotlin versions are **2.3.20** and **2.4.20**; automatic version selection is not a promise that
 BCV supports every future compiler format/API.
@@ -210,7 +210,7 @@ platforms. CI runs the integration on Linux. Keep engine pins reviewed together 
 integration tests after compiler/Toolchain upgrades.
 
 Upstream references: [BCV API source](https://github.com/Kotlin/binary-compatibility-validator/blob/0.18.2/src/main/kotlin/api/KotlinSignaturesLoading.kt),
-[Toolchain plugin API](https://github.com/JetBrains/kotlin-toolchain/tree/v0.13.0/build-sources/binary-compatibility-validator).
+[Toolchain plugin API](https://github.com/JetBrains/kotlin-toolchain/tree/v0.14.1/build-sources/binary-compatibility-validator).
 
 Licensed under [Apache-2.0](LICENSE).
 
