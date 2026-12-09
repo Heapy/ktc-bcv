@@ -142,7 +142,7 @@ Task names, artifact paths and the `show settings` format are pinned to KTC **0.
 these when upgrading. Unrecognized settings output fails rather than disabling validation.
 
 Supported platforms: JVM, JS, Wasm-JS, Wasm-WASI, Android Native, macOS, iOS, tvOS,
-watchOS (except `watchosX64`), Linux and MinGW as provided by KTC 0.13. Pure Native and web modules are supported. Android variants,
+watchOS (except `watchosX64`), Linux and MinGW as provided by KTC 0.14.1. Pure Native and web modules are supported. Android variants,
 Swift, TypeScript and behavioral API checks are outside the adapter's scope. Tested consumer
 Kotlin versions are **2.3.20** and **2.4.20**; automatic version selection is not a promise that
 BCV supports every future compiler format/API.
