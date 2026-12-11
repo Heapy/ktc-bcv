@@ -18,11 +18,11 @@ internal val supportedTargets = setOf(
     "androidNativeArm32", "androidNativeArm64", "androidNativeX86", "androidNativeX64",
 )
 
-/** KTC 0.14.1 renders resolved fragment platform sets, including template propagation. */
+/** KTC 0.15.0 renders resolved fragment platform sets, including template propagation. */
 internal fun declaredTargets(effectiveSettings: String): List<String> {
     val headers = Regex("^settings@([A-Za-z0-9+]+):\\s*$", RegexOption.MULTILINE)
         .findAll(effectiveSettings).map { it.groupValues[1] }.toList()
-    check(headers.isNotEmpty()) { "Cannot discover targets from KTC 0.14.1 show settings output" }
+    check(headers.isNotEmpty()) { "Cannot discover targets from KTC 0.15.0 show settings output" }
     return headers.flatMap { it.split('+') }.distinct().sorted()
 }
 

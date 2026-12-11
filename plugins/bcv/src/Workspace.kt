@@ -12,16 +12,16 @@ import java.nio.file.StandardOpenOption.WRITE
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
-// KTC 0.14.1 task outputs are <build>/tasks/<task>. Keep nested builds outside the
+// KTC 0.15.0 task outputs are <build>/tasks/<task>. Keep nested builds outside the
 // outer build lock, but share them across modules so dependencies compile once.
 internal fun workspaceDirectory(outputDir: Path): Path {
     val tasksDirectory = requireNotNull(outputDir.toAbsolutePath().parent) {
-        "Unexpected KTC 0.14.1 task output path: $outputDir"
+        "Unexpected KTC 0.15.0 task output path: $outputDir"
     }
     check(tasksDirectory.fileName.toString() == "tasks") {
-        "Unexpected KTC 0.14.1 task output layout: expected <build>/tasks/<task>, got $outputDir"
+        "Unexpected KTC 0.15.0 task output layout: expected <build>/tasks/<task>, got $outputDir"
     }
-    return requireNotNull(tasksDirectory.parent) { "Unexpected KTC 0.14.1 task output path: $outputDir" }
+    return requireNotNull(tasksDirectory.parent) { "Unexpected KTC 0.15.0 task output path: $outputDir" }
         .resolve("bcv-workspace")
 }
 
@@ -89,7 +89,7 @@ private fun resolveExistingPath(path: Path): Path {
     return resolved
 }
 
-/** Task actions have separate class loaders in KTC 0.14.1; JVM monitors cannot coordinate them. */
+/** Task actions have separate class loaders in KTC 0.15.0; JVM monitors cannot coordinate them. */
 internal fun <T> withWorkspaceLock(directory: Path, timeoutSeconds: Int, action: () -> T): T {
     require(timeoutSeconds > 0) { "bcv.timeoutSeconds must be positive" }
     Files.createDirectories(directory)

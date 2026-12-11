@@ -52,7 +52,7 @@ public fun buildAbi(
             targets.map { ":$moduleName:${compilationTask(it)}" }, outputDir.resolve("compile.log"), settings.timeoutSeconds)
         targets.associateWith { target ->
             val compiled = artifactPath(buildDir, moduleName, target)
-            check(compiled.isRegularFile()) { "KTC 0.14.1 output missing for $target: $compiled" }
+            check(compiled.isRegularFile()) { "KTC 0.15.0 output missing for $target: $compiled" }
             val extension = if (target == "jvm") "jar" else "klib"
             compiled.copyTo(artifactDirectory.resolve("$target.$extension"), overwrite = true)
         }

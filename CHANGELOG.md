@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3 — 2026-12-11
+
+- Update to Kotlin Toolchain 0.15.0 and verify Kotlin 2.5.0 ABI readers.
+- Declare tested toolchain versions in the plugin descriptor.
+
 ## 0.3.1 — 2026-11-03
 
 - Snapshot compiled artifacts while holding the shared compilation lock.

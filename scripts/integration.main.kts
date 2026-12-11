@@ -177,7 +177,7 @@ temporary("bcv-klib-integration-") { project ->
               platforms: [$target]
             settings:
               kotlin:
-                version: 2.4.20
+                version: 2.5.0
             plugins:
               bcv: enabled
         """.trimIndent() + "\n")
@@ -193,7 +193,7 @@ temporary("bcv-klib-integration-") { project ->
     check(!baseline.exists()) { "Check must not create the KLib baseline" }
     toolchain(project, "do", "apiDump", "-m", "library", diagnostic = "BCV reader Kotlin 2.3.20: jvm")
     val dumpOutput = toolchain(project, "do", "klibApiDump", "-m", "library", "-m", "web", "-m", "native")
-    check("BCV reader Kotlin 2.3.20:" in dumpOutput && "BCV reader Kotlin 2.4.20:" in dumpOutput) {
+    check("BCV reader Kotlin 2.3.20:" in dumpOutput && "BCV reader Kotlin 2.5.0:" in dumpOutput) {
         "Reader versions must follow each module's effective Kotlin version"
     }
     val original = baseline.readText()
